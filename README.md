@@ -1,32 +1,42 @@
-# React + TypeScript + Vite
+# yunostove.com
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Photography portfolio. A React site served from Cloudflare Workers at https://yunostove.com.
 
-Currently, two official plugins are available:
+## Add photos
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. Make a folder in `photos/` for the gallery, for example `photos/Blue Ridge 2026/`. The folder name becomes the gallery title.
+2. Drop your images in (`.jpg`, `.jpeg`, `.png`, `.webp`, `.tif`, `.tiff`).
+3. Optional: add `gallery.json` to the folder to set the title or cover:
 
-## React Compiler
+   ```json
+   { "title": "Blue Ridge, 2026", "cover": "IMG_0042.jpg" }
+   ```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+4. Run `npm run deploy`.
 
-## Expanding the Oxlint configuration
+Your originals are never changed and never published. The build writes web-sized copies (2000px on the long edge, plus 600px thumbnails) with camera and location data removed.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+Originals are kept out of git (only `photos/sample/` is tracked), so this folder is not a backup of them. Delete `photos/sample/` once you have your own galleries.
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
+## Change the name, blurb or email
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Edit `src/content/site.ts`, and the `<title>` in `index.html`, then run `npm run deploy`.
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `npm install` | Install dependencies (first time only) |
+| `npm run dev` | Preview locally while editing |
+| `npm test` | Run the tests |
+| `npm run deploy` | Build and publish to yunostove.com |
+
+Publishing needs a one-time sign-in: `npx wrangler login`.
+
+## How it fits together
+
+- `photos/<gallery>/`: your originals.
+- `scripts/build-photos.mjs`: makes the web copies in `public/photos/` and writes `src/generated/manifest.json`.
+- `src/`: the site. Pages are in `src/pages/`, the full-screen viewer is `src/components/Lightbox.tsx`.
+- `wrangler.jsonc`: Cloudflare settings, including the `yunostove.com` domain.
+- `docs/superpowers/`: the design and the build plan.
