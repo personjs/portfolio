@@ -3,5 +3,5 @@
   "name": "yunostove-portfolio",
   "compatibility_date": "2026-11-30",
   "assets": { "not_found_handling": "single-page-application" },
-  "routes": [{ "pattern": "yunostove.com", "custom_domain": true }]
+  "routes": [{ "pattern": "portfolio.yunostove.com", "custom_domain": true }]
 }

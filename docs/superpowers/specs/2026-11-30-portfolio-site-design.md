@@ -52,3 +52,7 @@ A personal portfolio that shows the owner's photography at yunostove.com. The ph
 ## Left to the builder
 
 Component structure, CSS approach, grid details, viewer transitions, test layout.
+
+## Change, 2026-11-30
+
+The owner moved the site to `https://portfolio.yunostove.com`. The apex domain and `www` are not used, so there is no `www` redirect.

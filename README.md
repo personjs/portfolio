@@ -1,6 +1,6 @@
 # yunostove.com
 
-Photography portfolio. A React site served from Cloudflare Workers at https://yunostove.com.
+Photography portfolio. A React site served from Cloudflare Workers at https://portfolio.yunostove.com.
 
 ## Add photos
 
@@ -29,7 +29,7 @@ Edit `src/content/site.ts`, and the `<title>` in `index.html`, then run `npm run
 | `npm install` | Install dependencies (first time only) |
 | `npm run dev` | Preview locally while editing |
 | `npm test` | Run the tests |
-| `npm run deploy` | Build and publish to yunostove.com |
+| `npm run deploy` | Build and publish to portfolio.yunostove.com |
 
 Publishing needs a one-time sign-in: `npx wrangler login`.
 
@@ -38,5 +38,5 @@ Publishing needs a one-time sign-in: `npx wrangler login`.
 - `photos/<gallery>/`: your originals.
 - `scripts/build-photos.mjs`: makes the web copies in `public/photos/` and writes `src/generated/manifest.json`.
 - `src/`: the site. Pages are in `src/pages/`, the full-screen viewer is `src/components/Lightbox.tsx`.
-- `wrangler.jsonc`: Cloudflare settings, including the `yunostove.com` domain.
+- `wrangler.jsonc`: Cloudflare settings, including the `portfolio.yunostove.com` domain.
 - `docs/superpowers/`: the design and the build plan.
