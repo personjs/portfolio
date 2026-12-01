@@ -1,0 +1,56 @@
+import { fireEvent, render, screen } from '@testing-library/react'
+import { MemoryRouter } from 'react-router'
+import { expect, test } from 'vitest'
+import App from '../App'
+import { empty, fixture } from '../test-fixtures'
+import type { Manifest } from '../types'
+
+function renderAt(path: string, manifest: Manifest = fixture) {
+  render(
+    <MemoryRouter initialEntries={[path]}>
+      <App manifest={manifest} />
+    </MemoryRouter>,
+  )
+}
+
+test('the home page links to every gallery and shows its cover', () => {
+  renderAt('/')
+  expect(screen.getByRole('link', { name: 'The Alps' }).getAttribute('href')).toBe('/g/alps')
+  expect(screen.getByRole('link', { name: 'Zoo' }).getAttribute('href')).toBe('/g/zoo')
+  // Covers are decorative (the link text is the title), so they have no img role.
+  const covers = [...document.querySelectorAll('.gallery-card img')].map((img) => img.getAttribute('src'))
+  expect(covers).toEqual(['/photos/alps/y-thumb.webp', '/photos/zoo/a-thumb.webp'])
+})
+
+test('the home page says so when there are no galleries', () => {
+  renderAt('/', empty)
+  expect(screen.getByText('No galleries yet.')).toBeTruthy()
+})
+
+test('a gallery page shows its title and one thumbnail per photo', () => {
+  renderAt('/g/alps')
+  expect(screen.getByRole('heading', { name: 'The Alps' })).toBeTruthy()
+  const images = screen.getAllByRole('img')
+  expect(images.map((img) => img.getAttribute('src'))).toEqual([
+    '/photos/alps/x-thumb.webp',
+    '/photos/alps/y-thumb.webp',
+    '/photos/alps/z-thumb.webp',
+  ])
+  expect(images[0].getAttribute('alt')).toBe('The Alps, photo 1 of 3')
+  expect(images[0].getAttribute('loading')).toBe('lazy')
+  expect(images[0].getAttribute('width')).toBe('2000')
+  expect(images[0].getAttribute('height')).toBe('1333')
+})
+
+test('an unknown gallery shows Not found', () => {
+  renderAt('/g/nope')
+  expect(screen.getByRole('heading', { name: 'Not found' })).toBeTruthy()
+})
+
+test('selecting a thumbnail opens the viewer on that photo, and Close returns to the grid', () => {
+  renderAt('/g/alps')
+  fireEvent.click(screen.getByRole('button', { name: 'The Alps, photo 2 of 3' }))
+  expect(screen.getByRole('dialog').querySelector('img')?.getAttribute('src')).toBe('/photos/alps/y-full.webp')
+  fireEvent.click(screen.getByRole('button', { name: 'Close' }))
+  expect(screen.queryByRole('dialog')).toBeNull()
+})
