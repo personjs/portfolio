@@ -1,0 +1,10 @@
+# Security headers for every page and file.
+# The site loads only its own scripts, styles, fonts and images, so the
+# policy allows nothing else. If you add an outside service (analytics,
+# embedded video, web fonts), add its address to the matching rule.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Cross-Origin-Opener-Policy: same-origin
