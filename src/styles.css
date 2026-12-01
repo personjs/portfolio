@@ -1,0 +1,194 @@
+:root {
+  --bg: #0b0b0c;
+  --text: #e8e6e3;
+  --muted: #8a8782;
+  --gap: 12px;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+
+.site-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 28px clamp(16px, 4vw, 48px);
+}
+
+.site-header a {
+  text-decoration: none;
+  color: var(--muted);
+}
+
+.site-header a:hover {
+  color: var(--text);
+}
+
+.site-header .site-name {
+  color: var(--text);
+  font-size: 1.15rem;
+  letter-spacing: 0.08em;
+}
+
+main {
+  padding: 0 clamp(16px, 4vw, 48px) 64px;
+}
+
+h1 {
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 8px 0 24px;
+}
+
+.prose {
+  max-width: 60ch;
+}
+
+.prose p {
+  white-space: pre-line;
+}
+
+.empty {
+  color: var(--muted);
+}
+
+/* Home: gallery covers */
+.gallery-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 24px var(--gap);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.gallery-card {
+  display: block;
+  text-decoration: none;
+}
+
+.gallery-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  background: #161617;
+}
+
+.gallery-card span {
+  display: block;
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+.gallery-card:hover span {
+  color: var(--text);
+}
+
+/* Gallery: photo grid in columns, so portrait and landscape both fit */
+.photo-grid {
+  columns: 3 280px;
+  column-gap: var(--gap);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.photo-grid li {
+  break-inside: avoid;
+  margin-bottom: var(--gap);
+}
+
+.photo-grid button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: #161617;
+  cursor: zoom-in;
+}
+
+.photo-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Full-screen viewer */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(0 0 0 / 0.96);
+}
+
+.lightbox img {
+  max-width: 100vw;
+  max-height: 100vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.lightbox button {
+  position: absolute;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 2rem;
+  line-height: 1;
+  padding: 16px 20px;
+  cursor: pointer;
+}
+
+.lightbox button:hover:not(:disabled) {
+  color: var(--text);
+}
+
+.lightbox button:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+.lightbox .close {
+  top: 0;
+  right: 0;
+}
+
+.lightbox .prev {
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lightbox .next {
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
