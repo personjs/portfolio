@@ -1,4 +1,4 @@
-import { Link, Outlet } from 'react-router'
+import { Link, NavLink, Outlet } from 'react-router'
 import { site } from '../content/site'
 
 export default function Layout() {
@@ -9,7 +9,7 @@ export default function Layout() {
           {site.name}
         </Link>
         <nav>
-          <Link to="/about">About</Link>
+          <NavLink to="/about">About</NavLink>
         </nav>
       </header>
       <main>

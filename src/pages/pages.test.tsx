@@ -15,11 +15,12 @@ function renderAt(path: string, manifest: Manifest = fixture) {
 
 test('the home page links to every gallery and shows its cover', () => {
   renderAt('/')
-  expect(screen.getByRole('link', { name: 'The Alps' }).getAttribute('href')).toBe('/g/alps')
-  expect(screen.getByRole('link', { name: 'Zoo' }).getAttribute('href')).toBe('/g/zoo')
+  expect(screen.getByRole('link', { name: /^The Alps/ }).getAttribute('href')).toBe('/g/alps')
+  expect(screen.getByRole('link', { name: /^Zoo/ }).getAttribute('href')).toBe('/g/zoo')
   // Covers are decorative (the link text is the title), so they have no img role.
   const covers = [...document.querySelectorAll('.gallery-card img')].map((img) => img.getAttribute('src'))
-  expect(covers).toEqual(['/photos/alps/y-thumb.webp', '/photos/zoo/a-thumb.webp'])
+  // The first cover is shown large, so it uses the full-size copy.
+  expect(covers).toEqual(['/photos/alps/y-full.webp', '/photos/zoo/a-thumb.webp'])
 })
 
 test('the home page says so when there are no galleries', () => {
@@ -53,4 +54,16 @@ test('selecting a thumbnail opens the viewer on that photo, and Close returns to
   expect(screen.getByRole('dialog').querySelector('img')?.getAttribute('src')).toBe('/photos/alps/y-full.webp')
   fireEvent.click(screen.getByRole('button', { name: 'Close' }))
   expect(screen.queryByRole('dialog')).toBeNull()
+})
+
+test('the home page says how many photos each gallery has', () => {
+  renderAt('/')
+  expect(screen.getByText('3 photos')).toBeTruthy()
+  expect(screen.getByText('1 photo')).toBeTruthy()
+})
+
+test('each thumbnail carries its aspect ratio so rows can be laid out before images load', () => {
+  renderAt('/g/alps')
+  const item = document.querySelector('.photo-grid li') as HTMLElement
+  expect(item.style.getPropertyValue('--ratio')).toBe(String(2000 / 1333))
 })

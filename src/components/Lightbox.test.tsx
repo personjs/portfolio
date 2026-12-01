@@ -64,3 +64,28 @@ test('page scrolling is locked while open and restored on close', () => {
   unmount()
   expect(document.body.style.overflow).toBe('')
 })
+
+test('shows which photo you are on', () => {
+  open(1)
+  expect(screen.getByText('2 / 3')).toBeTruthy()
+})
+
+test('swiping left moves to the next photo and swiping right to the previous one', () => {
+  const { onChange } = open(1)
+  const dialog = screen.getByRole('dialog')
+  fireEvent.touchStart(dialog, { touches: [{ clientX: 300, clientY: 200 }] })
+  fireEvent.touchEnd(dialog, { changedTouches: [{ clientX: 180, clientY: 210 }] })
+  fireEvent.touchStart(dialog, { touches: [{ clientX: 100, clientY: 200 }] })
+  fireEvent.touchEnd(dialog, { changedTouches: [{ clientX: 240, clientY: 190 }] })
+  expect(onChange.mock.calls).toEqual([[2], [0]])
+})
+
+test('a short or mostly vertical drag is not a swipe', () => {
+  const { onChange } = open(1)
+  const dialog = screen.getByRole('dialog')
+  fireEvent.touchStart(dialog, { touches: [{ clientX: 300, clientY: 200 }] })
+  fireEvent.touchEnd(dialog, { changedTouches: [{ clientX: 280, clientY: 200 }] })
+  fireEvent.touchStart(dialog, { touches: [{ clientX: 300, clientY: 200 }] })
+  fireEvent.touchEnd(dialog, { changedTouches: [{ clientX: 230, clientY: 400 }] })
+  expect(onChange).not.toHaveBeenCalled()
+})

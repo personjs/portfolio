@@ -2,11 +2,13 @@ import { Link } from 'react-router'
 
 export default function NotFound() {
   return (
-    <section className="prose">
+    <section className="about">
       <h1>Not found</h1>
-      <p>There is nothing at this address.</p>
+      <p className="about-text">There is nothing at this address.</p>
       <p>
-        <Link to="/">Back to the galleries</Link>
+        <Link className="about-email" to="/">
+          Back to the galleries
+        </Link>
       </p>
     </section>
   )
