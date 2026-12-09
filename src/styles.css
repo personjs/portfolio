@@ -11,7 +11,7 @@
 
   --edge: clamp(16px, 4vw, 56px);
   --gap: 6px;
-  --font: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --font: 'Roboto Variable', system-ui, sans-serif;
 }
 
 * {
