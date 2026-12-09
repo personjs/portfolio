@@ -89,3 +89,9 @@ test('a short or mostly vertical drag is not a swipe', () => {
   fireEvent.touchEnd(dialog, { changedTouches: [{ clientX: 230, clientY: 400 }] })
   expect(onChange).not.toHaveBeenCalled()
 })
+
+test('the Close button closes the viewer exactly once', () => {
+  const { onClose } = open(1)
+  fireEvent.click(screen.getByRole('button', { name: 'Close' }))
+  expect(onClose).toHaveBeenCalledTimes(1)
+})

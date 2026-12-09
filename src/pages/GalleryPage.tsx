@@ -12,8 +12,14 @@ function withTransition(update: () => void) {
   const canAnimate =
     typeof document.startViewTransition === 'function' &&
     !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  if (canAnimate) document.startViewTransition(() => flushSync(update))
-  else update()
+  if (!canAnimate) {
+    update()
+    return
+  }
+  // If another transition starts before this one finishes (say, closing right after
+  // opening), the browser skips this one and rejects `ready`. The change itself has
+  // still been applied, so there is nothing to recover from.
+  document.startViewTransition(() => flushSync(update)).ready.catch(() => {})
 }
 
 export default function GalleryPage({ manifest }: { manifest: Manifest }) {

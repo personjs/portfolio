@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
-import { expect, test } from 'vitest'
+import { afterEach, expect, test, vi } from 'vitest'
 import App from '../App'
 import { empty, fixture } from '../test-fixtures'
 import type { Manifest } from '../types'
@@ -66,4 +66,26 @@ test('each thumbnail carries its aspect ratio so rows can be laid out before ima
   renderAt('/g/alps')
   const item = document.querySelector('.photo-grid li') as HTMLElement
   expect(item.style.getPropertyValue('--ratio')).toBe(String(2000 / 1333))
+})
+
+afterEach(() => {
+  Reflect.deleteProperty(document, 'startViewTransition')
+  Reflect.deleteProperty(window, 'matchMedia')
+})
+
+test('an interrupted open or close animation is handled instead of raising an error', () => {
+  // The browser rejects `ready` when a newer transition replaces one still running.
+  const ready = { catch: vi.fn() }
+  Object.assign(document, {
+    startViewTransition: (update: () => void) => {
+      update()
+      return { ready }
+    },
+  })
+  Object.assign(window, { matchMedia: () => ({ matches: false }) })
+
+  renderAt('/g/alps')
+  fireEvent.click(screen.getByRole('button', { name: 'The Alps, photo 2 of 3' }))
+  expect(screen.getByRole('dialog')).toBeTruthy()
+  expect(ready.catch).toHaveBeenCalledTimes(1)
 })
