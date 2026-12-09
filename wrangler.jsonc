@@ -2,6 +2,12 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "yunostove-portfolio",
   "compatibility_date": "2026-11-30",
-  "assets": { "not_found_handling": "single-page-application" },
+  "main": "./worker/index.ts",
+  "assets": {
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    // The Worker runs on every request so each page gets its own security policy.
+    "run_worker_first": true
+  },
   "routes": [{ "pattern": "portfolio.yunostove.com", "custom_domain": true }]
 }

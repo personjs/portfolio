@@ -38,5 +38,6 @@ Publishing needs a one-time sign-in: `npx wrangler login`.
 - `photos/<gallery>/`: your originals.
 - `scripts/build-photos.mjs`: makes the web copies in `public/photos/` and writes `src/generated/manifest.json`.
 - `src/`: the site. Pages are in `src/pages/`, the full-screen viewer is `src/components/Lightbox.tsx`.
+- `worker/`: a small Worker that adds the security policy to each page.
 - `wrangler.jsonc`: Cloudflare settings, including the `portfolio.yunostove.com` domain.
 - `docs/superpowers/`: the design and the build plan.
