@@ -13,9 +13,14 @@ function renderAt(path: string) {
   )
 }
 
-test('every page has the site name linking home and an About link', () => {
+test('the site name links back to the apps page', () => {
   renderAt('/about')
-  expect(screen.getByRole('link', { name: site.name }).getAttribute('href')).toBe('/')
+  expect(screen.getByRole('link', { name: site.name }).getAttribute('href')).toBe('https://apps.yunostove.com/')
+})
+
+test('every page links to the galleries and to About', () => {
+  renderAt('/about')
+  expect(screen.getByRole('link', { name: 'Galleries' }).getAttribute('href')).toBe('/')
   expect(screen.getByRole('link', { name: 'About' }).getAttribute('href')).toBe('/about')
 })
 

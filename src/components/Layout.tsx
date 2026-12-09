@@ -1,14 +1,17 @@
-import { Link, NavLink, Outlet } from 'react-router'
+import { NavLink, Outlet } from 'react-router'
 import { site } from '../content/site'
 
 export default function Layout() {
   return (
     <>
       <header className="site-header">
-        <Link to="/" className="site-name">
+        <a href={site.home} className="site-name">
           {site.name}
-        </Link>
+        </a>
         <nav>
+          <NavLink to="/" end>
+            Galleries
+          </NavLink>
           <NavLink to="/about">About</NavLink>
         </nav>
       </header>

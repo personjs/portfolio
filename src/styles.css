@@ -54,6 +54,11 @@ img {
   backdrop-filter: blur(14px);
 }
 
+.site-header nav {
+  display: flex;
+  gap: 24px;
+}
+
 .site-header a {
   text-decoration: none;
   color: var(--muted);
